@@ -21,25 +21,14 @@ $initLock = fopen(PRIVATE_DIR.'/.init.lock','c'); if (!$initLock || !flock($init
 try {
  if (!file_exists(PRIVATE_DIR.'/admin.json')) {
   $key=bin2hex(random_bytes(24));
-  file_put_contents(PRIVATE_DIR.'/setup-key.txt',$key,LOCK_EX); @chmod(PRIVATE_DIR.'/setup-key.txt',0600);
+  if(file_put_contents(PRIVATE_DIR.'/setup-key.txt',$key,LOCK_EX)===false)throw new RuntimeException('Cannot write setup key'); @chmod(PRIVATE_DIR.'/setup-key.txt',0600);
   save_data('admin',['username'=>'mahdiyarxmr','password_hash'=>'$2y$12$ukPlAHnuE3EeNgjZ0h20m.oowjptXAHfMuzOHZ3boxSq57fWXhyey','must_change'=>true,'setup_hash'=>password_hash($key,PASSWORD_DEFAULT)]);
  }
  foreach (['projects','settings','services','skills','techstack'] as $name) if (!file_exists(PRIVATE_DIR.'/'.$name.'.json')) save_data($name, json_decode((string)file_get_contents(ROOT_DIR.'/seeds/'.$name.'.json'),true,512,JSON_THROW_ON_ERROR));
  foreach (['contacts','visitors','replies','limits','mail','translations','geolocation_cache'] as $name) if (!file_exists(PRIVATE_DIR.'/'.$name.'.json')) save_data($name, []);
- // One-time upgrade: user requested that existing LunaAI records become drafts.
- $migration=PRIVATE_DIR.'/.luna-draft-v2';
- if (!is_file($migration)) {
-  $existingProjects=read_data('projects'); $needsDraft=false; foreach($existingProjects as $p) if(($p['id']??'')==='lunaai' && !empty($p['published'])) {$needsDraft=true;break;}
-  if($needsDraft) update_data('projects',function($all){foreach($all as &$p)if(($p['id']??'')==='lunaai')$p['published']=false;unset($p);return $all;},true);
-  if(file_put_contents($migration,'1',LOCK_EX)===false) throw new RuntimeException('Cannot lock LunaAI draft migration'); @chmod($migration,0600);
- }
- $skillsMigration=PRIVATE_DIR.'/.server-skill-v2';
- if (!is_file($skillsMigration)) {
-  $groups=read_data('skills');$hasServer=false;foreach($groups as $group)if(($group['id']??'')==='server-admin'||mb_strtolower((string)($group['title']['en']??''))==='server administration'){$hasServer=true;break;}
-  if(!$hasServer)update_data('skills',function($all){$all[]=['id'=>'server-admin','title'=>['en'=>'Server administration','fa'=>'مدیریت سرور','ja'=>'サーバー管理'],'items'=>['Minecraft','MTA','Game servers']];return $all;},true);
-  if(file_put_contents($skillsMigration,'1',LOCK_EX)===false)throw new RuntimeException('Cannot lock skills migration');@chmod($skillsMigration,0600);
- }
- require_once __DIR__.'/migrate-v3.php'; upgrade_projects_v3(); upgrade_mxhome_id_v3(); require_once __DIR__.'/migrate-v4.php'; upgrade_projects_v4();
+ // Existing project and skill records are never migrated or rewritten automatically.
+ // Fresh installs already receive the current seeds; older installs retain their own data.
+
 } catch (Throwable $e) { error_log($e->getMessage()); http_response_code(503); exit('Storage initialization failed. Check private directory permissions.'); } finally { flock($initLock,LOCK_UN); fclose($initLock); }
 if (isset($_SESSION['admin_last']) && time()-(int)$_SESSION['admin_last']>1800) { unset($_SESSION['admin'],$_SESSION['admin_last']); session_regenerate_id(true); }
 if (!empty($_SESSION['admin'])) $_SESSION['admin_last']=time();
@@ -51,3 +40,7 @@ if(is_string($explicit)&&in_array($explicit,['en','fa','ja'],true)) {
 else {$lang=automatic_language(visitor_country());}
 $t = require ROOT_DIR.'/languages/'.$lang.'.php';
 $overrides=read_data('translations'); if (isset($overrides[$lang]) && is_array($overrides[$lang])) foreach($overrides[$lang] as $k=>$v) if(array_key_exists($k,$t) && is_string($v)) $t[$k]=$v;
+
+// Update only exact historic defaults at display time; preserve private user edits.
+if($lang==='fa'&&($t['concept']??'')==='طرح مفهومی ساخت هوش مصنوعی · خیالی')$t['concept']='تصویر مفهومی تولیدشده با هوش مصنوعی · خیالی';
+if($lang==='ja'&&($t['work_label']??'')==='セレクト作品')$t['work_label']='主な制作作品';

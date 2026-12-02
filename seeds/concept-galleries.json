@@ -148,29 +148,29 @@
   ],
   "mint": [
     {
-      "file": "assets/images/mint-01-v5.webp",
+      "file": "assets/images/mint-ai-studio-screenshot.webp",
       "title": {
         "en": "AI Design Studio",
         "fa": "استودیو طراحی هوشمند",
         "ja": "AI デザインスタジオ"
       },
       "description": {
-        "en": "A concept presentation with a real screenshot of the Persian-first AI studio.",
-        "fa": "ارائه‌ای مفهومی با تصویر واقعی استودیوی هوش مصنوعی فارسی.",
-        "ja": "ペルシャ語対応 AI スタジオの実際の画面を使ったコンセプト。"
+        "en": "The Persian-first AI studio, shown in a screenshot from the Mint repository.",
+        "fa": "نمای واقعی استودیوی هوش مصنوعی فارسی‌محور از مخزن Mint.",
+        "ja": "Mint のリポジトリに掲載された、ペルシャ語対応 AI スタジオの実際の画面。"
       }
     },
     {
-      "file": "assets/images/mint-02-v5.webp",
+      "file": "assets/images/mint-editor-screenshot.webp",
       "title": {
-        "en": "Phone Case Design",
-        "fa": "طراحی قاب گوشی",
-        "ja": "スマートフォンケース"
+        "en": "Device Design Editor",
+        "fa": "ویرایشگر طراحی دستگاه",
+        "ja": "デバイスデザインのエディター"
       },
       "description": {
-        "en": "A conceptual presentation of device design in the editor.",
-        "fa": "نمایشی مفهومی از طراحی دستگاه در ویرایشگر.",
-        "ja": "エディターでのデバイスデザインのコンセプト。"
+        "en": "The device editor, shown in a screenshot from the Mint repository.",
+        "fa": "نمای واقعی ویرایشگر دستگاه از مخزن Mint.",
+        "ja": "Mint のリポジトリに掲載されたデバイスエディターの実際の画面。"
       }
     },
     {

@@ -3,10 +3,28 @@ declare(strict_types=1);
 function local_text(mixed $value,string $lang):string {return is_array($value)?(string)($value[$lang]??$value['en']??''):(string)$value;}
 function img_path(string $p):bool {return (bool)preg_match('~^uploads/[a-f0-9]{32}\.webp$~',$p);}
 function project_has_image(array $p):bool {$im=$p['images'][0]??'';return is_string($im)&&img_path($im)&&is_file(ROOT_DIR.'/'.$im);}
+/** Keep user data intact: suppress only known legacy placeholder values at render time. */
+function meaningful_project_text(mixed $value,string $lang):string {
+ $text=trim(local_text($value,$lang));
+ $known=[
+ 'Project contribution details are awaiting confirmation.','Project goals and scope are awaiting confirmation.','Details and implementation status are awaiting confirmation.','Individual projects and their status can be added later.','Individual works and implementation details await confirmation.',
+ 'جزئیات نقش در پروژه در انتظار تأیید است.','هدف و محدوده پروژه در انتظار تأیید است.','جزئیات و وضعیت پیاده‌سازی نیازمند تأیید است.','پروژه‌ها و وضعیت هرکدام بعداً اضافه می‌شوند.','جزئیات هر اثر و وضعیت پیاده‌سازی در انتظار تأیید است.',
+ 'プロジェクトでの役割は確認待ちです。','プロジェクトの目標と範囲は確認待ちです。','詳細と実装状況は確認待ちです。','個別の作品と状況は後から追加できます。','個別作品と実装の詳細は確認待ちです。'];
+ return in_array($text,$known,true)?'':$text;
+}
 function conceptual_art_label(array $project,array $strings,string $lang):string {
  if(in_array(($project['id']??''),['creative','marketing'],true))return (string)$strings['concept'];
- if(($project['id']??'')==='mint')return ['en'=>'AI concept · actual UI shown','fa'=>'تصویر مفهومی · رابط واقعی','ja'=>'AI コンセプト · 実際の UI'][$lang]??'Concept illustration';
- return ['en'=>'Concept illustration','fa'=>'تصویر مفهومی','ja'=>'コンセプトイラスト'][$lang]??'Concept illustration';
+ return (string)$strings[($project['id']??'')==='mint'?'mint_visual':'concept_visual'];
+}
+/** Safe attributes for local images; dimensions reduce layout shift. */
+function image_dimensions(string $path):string {
+ static $cache=[];if(!isset($cache[$path])){$size=@getimagesize(ROOT_DIR.'/'.$path);$cache[$path]=is_array($size)?' width="'.(int)$size[0].'" height="'.(int)$size[1].'"':'';}return $cache[$path];
+}
+function responsive_image(string $path,string $sizes):string {
+ if(!str_starts_with($path,'assets/images/')||!str_ends_with($path,'.webp'))return '';
+ $small=substr($path,0,-5).'-640.webp';if(!is_file(ROOT_DIR.'/'.$small))return '';
+ $large=@getimagesize(ROOT_DIR.'/'.$path);$thumb=@getimagesize(ROOT_DIR.'/'.$small);if(!is_array($large)||!is_array($thumb))return '';
+ return ' srcset="'.h($small).' '.(int)$thumb[0].'w, '.h($path).' '.(int)$large[0].'w" sizes="'.h($sizes).'"';
 }
 function bundled_art_path(string $id):string {
  $map=['mxhome'=>'mxhome-v5.webp','mcexe-team'=>'mcexe-concept-v4.webp','xmrtp'=>'xmrtp-v5.webp','xmbedwars'=>'bedwars-v5.webp','marketing'=>'marketing-concept-v4.webp','chat'=>'chat-concept-v4.webp','creative'=>'creative-concept-v4.webp','mint'=>'mint-hero-v5.webp','imensaz'=>'imensaz-concept.webp','milan'=>'milan-concept.webp'];
@@ -19,11 +37,11 @@ function site_base(array $settings):string {
  return ($secure?'https':'http').'://'.$host.$dir;
 }
 function project_og_image(?array $project):string {if($project&&project_has_image($project))return $project['images'][0];$asset=$project?bundled_art_path((string)($project['id']??'')):'';return $asset!==''?$asset:'assets/images/hero-orb.webp';}
-function render_art(array $p,string $alt):void {
+function render_art(array $p,string $alt,string $sizes="(max-width: 700px) 100vw, 50vw"):void {
  $im=$p['images'][0]??'';
- if(is_string($im)&&img_path($im)&&is_file(ROOT_DIR.'/'.$im)){echo '<img class="project-image" loading="lazy" src="'.h($im).'" alt="'.h($alt).'">';return;}
+ if(is_string($im)&&img_path($im)&&is_file(ROOT_DIR.'/'.$im)){echo '<img class="project-image" loading="lazy" decoding="async" src="'.h($im).'" alt="'.h($alt).'"'.image_dimensions($im).'>';return;}
  $file=bundled_art_path((string)($p['id']??''));
- if($file!==''){echo '<img class="project-image concept-image" loading="lazy" src="'.h($file).'" alt="">';return;}
+ if($file!==''){echo '<img class="project-image concept-image" loading="lazy" decoding="async" src="'.h($file).'" alt="'.h($alt).'"'.image_dimensions($file).responsive_image($file,$sizes).'>';return;}
  // A restrained editorial cover rather than an unrelated pretend screenshot.
  echo '<div class="editorial-cover"><span aria-hidden="true">✳</span><strong>'.h($p['title']??'').'</strong><small>'.h(implode(' / ',array_slice($p['tags']??[],0,3))).'</small></div>';
 }
