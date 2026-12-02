@@ -13,5 +13,5 @@ function track_view(string $page,array $settings):void {
  elseif(cloudflare_trusted()){ $cc=(string)($_SERVER['HTTP_CF_IPCOUNTRY']??'');if(preg_match('/^[A-Z]{2}$/',$cc)&&$cc!=='XX'&&$cc!=='T1')$country=$cc;}
  $row=['visit_id'=>$_SESSION['visit_id'],'time'=>gmdate('c',$now),'ip'=>$ip,'page'=>mb_substr($page,0,200),'referrer'=>$ref,'browser'=>$browser,'os'=>$os,'device'=>device_type($ua),'user_agent'=>$ua,'country'=>$country,'city'=>$city];
  $days=max(1,min(3650,(int)($settings['analytics_retention_days']??90)));$cut=$now-$days*86400;
- update_data('visitors',function($events)use($row,$cut){$events=array_values(array_filter($events,fn($e)=>strtotime((string)($e['time']??'')) >= $cut));$events[]=$row;return $events;});
+ update_data('visitors',function($events)use($row,$cut){$events=array_values(array_filter($events,fn($e)=>!is_array($e)||($timestamp=strtotime((string)($e['time']??'')))===false||$timestamp >= $cut));$events[]=$row;return $events;});
 }

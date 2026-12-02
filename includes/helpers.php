@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-function local_text(mixed $value,string $lang):string {return is_array($value)?(string)($value[$lang]??$value['en']??''):(string)$value;}
+function local_text(mixed $value,string $lang):string {if(!is_array($value))return (string)$value;$localized=$value[$lang]??'';if(is_string($localized)&&trim($localized)!=='')return $localized;return is_string($value['en']??null)?$value['en']:'';}
 function img_path(string $p):bool {return (bool)preg_match('~^uploads/[a-f0-9]{32}\.webp$~',$p);}
 function project_has_image(array $p):bool {$im=$p['images'][0]??'';return is_string($im)&&img_path($im)&&is_file(ROOT_DIR.'/'.$im);}
 /** Keep user data intact: suppress only known legacy placeholder values at render time. */

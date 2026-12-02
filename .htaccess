@@ -2,10 +2,12 @@ Options -Indexes
 <IfModule mod_headers.c>
  Header always set X-Content-Type-Options "nosniff"
 </IfModule>
-<FilesMatch "(^\.|\.(json|lock|log|bak|sql|ini)$)">
+<FilesMatch "(?i)(^\.|\.(json|lock|log|bak|sql|ini|env|dist|swp|tmp|old|orig|tar|gz|zip|7z|rar|sh|py)$)">
  Require all denied
 </FilesMatch>
 <IfModule mod_rewrite.c>
  RewriteEngine On
+ # Protect hidden directories as well as hidden files; keep ACME challenges available.
+ RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,NC]
  RewriteRule ^robots\.txt$ robots.php [L]
 </IfModule>
