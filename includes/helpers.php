@@ -1,6 +1,15 @@
 <?php
 declare(strict_types=1);
-function local_text(mixed $value,string $lang):string {if(!is_array($value))return (string)$value;$localized=$value[$lang]??'';if(is_string($localized)&&trim($localized)!=='')return $localized;return is_string($value['en']??null)?$value['en']:'';}
+function local_text(mixed $value,string $lang):string {if(!is_array($value))return (string)$value;$localized=$value[$lang]??'';if(is_string($localized)&&trim($localized)!==''){
+ if($lang==='fa'){
+  $defaults=[
+   'منتشرشده در SpigotMC؛ توضیح قابلیت‌ها بر اساس صفحه عمومی پروژه است.'=>'منتشرشده در SpigotMC.',
+   'سازنده: Mahdiyarxmr؛ ساخته‌شده توسط تیم MCEXE، طبق صفحه پروژه.'=>'سازنده: Mahdiyarxmr؛ پروژه‌ای از تیم MCEXE.'
+  ];
+  if(isset($defaults[$localized]))return $defaults[$localized];
+ }
+ return $localized;
+ }return is_string($value['en']??null)?$value['en']:'';}
 function img_path(string $p):bool {return (bool)preg_match('~^uploads/[a-f0-9]{32}\.webp$~',$p);}
 function project_has_image(array $p):bool {$im=$p['images'][0]??'';return is_string($im)&&img_path($im)&&is_file(ROOT_DIR.'/'.$im);}
 /** Keep user data intact: suppress only known legacy placeholder values at render time. */
@@ -41,7 +50,7 @@ function render_art(array $p,string $alt,string $sizes="(max-width: 700px) 100vw
  $im=$p['images'][0]??'';
  if(is_string($im)&&img_path($im)&&is_file(ROOT_DIR.'/'.$im)){echo '<img class="project-image" loading="lazy" decoding="async" src="'.h($im).'" alt="'.h($alt).'"'.image_dimensions($im).'>';return;}
  $file=bundled_art_path((string)($p['id']??''));
- if($file!==''){echo '<img class="project-image concept-image" loading="lazy" decoding="async" src="'.h($file).'" alt="'.h($alt).'"'.image_dimensions($file).responsive_image($file,$sizes).'>';return;}
+ if($file!==''){echo '<img class="project-image concept-image'.(($p['id']??'')==='mint'?' mint-image':'').'" loading="lazy" decoding="async" src="'.h($file).'" alt="'.h($alt).'"'.image_dimensions($file).responsive_image($file,$sizes).'>';return;}
  // A restrained editorial cover rather than an unrelated pretend screenshot.
  echo '<div class="editorial-cover"><span aria-hidden="true">✳</span><strong>'.h($p['title']??'').'</strong><small>'.h(implode(' / ',array_slice($p['tags']??[],0,3))).'</small></div>';
 }
@@ -55,4 +64,17 @@ function language_flag(string $lang):string {
  if($lang==='fa') return '<svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true"><path fill="#239f40" d="M0 0h30v6.67H0z"/><path fill="#fff" d="M0 6.67h30v6.66H0z"/><path fill="#da0000" d="M0 13.33h30V20H0z"/><path fill="#da0000" d="M15 7.5l.5.7-.5.5-.5-.5zm-.45 1.4h.9v4h-.9zM13 8.9c-.3 1.4.3 2.8 1.2 3.2-.3-1.1-.2-2.2.1-3.1-1.3 1-1.2 2.5-.5 3.3-1.8-.5-2.2-2.4-.8-3.4zm4 0c.3 1.4-.3 2.8-1.2 3.2.3-1.1.2-2.2-.1-3.1 1.3 1 1.2 2.5.5 3.3 1.8-.5 2.2-2.4.8-3.4z"/></svg>';
  if($lang==='ja') return '<svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true"><path fill="#fff" d="M0 0h30v20H0z"/><circle fill="#bc002d" cx="15" cy="10" r="5"/></svg>';
  return '<svg width="24" height="16" viewBox="0 0 30 20" aria-hidden="true"><path fill="#012169" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="M0 0l30 20M30 0L0 20"/><path stroke="#c8102e" stroke-width="2" d="M0 0l30 20M30 0L0 20"/><path stroke="#fff" stroke-width="6" d="M15 0v20M0 10h30"/><path stroke="#c8102e" stroke-width="3" d="M15 0v20M0 10h30"/></svg>';
+}
+
+/** Escape text and isolate embedded Latin runs in Persian without trusting stored HTML. */
+function bidi_text(string $text,string $lang):string {
+ if($lang!=='fa')return h($text);
+ $parts=preg_split('/([A-Za-z][A-Za-z0-9+#]*(?:\.(?=\s|$))?)/u',$text,-1,PREG_SPLIT_DELIM_CAPTURE);
+ if($parts===false)return h($text);
+ foreach($parts as $i=>$part)$parts[$i]=$i%2?'<bdi dir="ltr">'.h($part).'</bdi>':h($part);
+ return implode('',$parts);
+}
+function toolbox_tag(string $tag,string $lang):string {
+ if($lang!=='fa')return $tag;
+ return ['3D Modeling'=>'مدل‌سازی سه‌بعدی','UI / UX'=>'رابط و تجربه کاربری','Game servers'=>'سرورهای بازی','Spigot API'=>'رابط برنامه‌نویسی Spigot'][$tag]??$tag;
 }

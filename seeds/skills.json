@@ -9,7 +9,8 @@
       "HTML",
       "CSS",
       "JavaScript",
-      "TypeScript"
+      "TypeScript",
+      "React (TSX)"
     ]
   },
   {
@@ -19,7 +20,10 @@
       "ja": "バックエンド"
     },
     "items": [
-      "PHP"
+      "PHP",
+      "C",
+      "C#",
+      "C++"
     ]
   },
   {

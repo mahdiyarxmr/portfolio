@@ -71,5 +71,7 @@ $t = require ROOT_DIR.'/languages/'.$lang.'.php';
 $overrides=read_data('translations'); if (isset($overrides[$lang]) && is_array($overrides[$lang])) foreach($overrides[$lang] as $k=>$v) if(array_key_exists($k,$t) && is_string($v)) $t[$k]=$v;
 
 // Update only exact historic defaults at display time; preserve private user edits.
+if($lang==='fa'&&($t['intro']??'')==='من مهدیارم؛ توسعه‌دهنده‌ای که وب‌سایت، سیستم بازی و جهان سه‌بعدی را ایده به ایده می‌سازد.')$t['intro']='من مهدیارم؛ توسعه‌دهنده‌ای که ایده‌ها را در قالب وب‌سایت، سیستم بازی و دنیای سه‌بعدی به واقعیت تبدیل می‌کند.';
+
 if($lang==='fa'&&($t['concept']??'')==='طرح مفهومی ساخت هوش مصنوعی · خیالی')$t['concept']='تصویر مفهومی تولیدشده با هوش مصنوعی · خیالی';
 if($lang==='ja'&&($t['work_label']??'')==='セレクト作品')$t['work_label']='主な制作作品';

@@ -15,7 +15,7 @@
     },
     "status": {
       "en": "Published on SpigotMC. Feature descriptions are based on the public listing.",
-      "fa": "منتشرشده در SpigotMC؛ توضیح قابلیت‌ها بر اساس صفحه عمومی پروژه است.",
+      "fa": "منتشرشده در SpigotMC.",
       "ja": "SpigotMC で公開。機能の説明は公開ページに基づきます。"
     },
     "tags": [
@@ -33,7 +33,7 @@
     "extra_links": [],
     "role": {
       "en": "Creator: Mahdiyarxmr; crafted by Team MCEXE, according to the project listing.",
-      "fa": "سازنده: Mahdiyarxmr؛ ساخته‌شده توسط تیم MCEXE، طبق صفحه پروژه.",
+      "fa": "سازنده: Mahdiyarxmr؛ پروژه‌ای از تیم MCEXE.",
       "ja": "公開ページによると、制作は Team MCEXE、作成者は Mahdiyarxmr です。"
     },
     "goal": {

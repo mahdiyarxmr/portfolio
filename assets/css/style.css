@@ -3189,3 +3189,32 @@ html[lang="fa"] .hero {
     padding-bottom: 110px;
   }
 }
+
+/* Layout, RTL and feedback refinements. */
+.bidi-isolate { unicode-bidi: isolate; }
+.lang-chevron { display: inline-flex; align-items: center; justify-content: center; line-height: 1; align-self: center; }
+.feature-progress { min-width: 0; max-width: 100%; }
+.feature-segments { overscroll-behavior-inline: contain; }
+[dir="rtl"] .feature-controls, [dir="rtl"] .feature-progress { direction: rtl; }
+.mint-image { object-fit: contain; background: #100d1a; padding: clamp(16px, 3vw, 40px); }
+.field-error { display: block; margin-top: 6px; color: #ffb8c0; font-size: 12px; line-height: 1.5; }
+.field-error[hidden] { display: none; }
+.contact-form [aria-invalid="true"] { border-color: #ff9ba8; }
+@media (max-width: 700px) {
+  .skill-grid { grid-template-columns: minmax(0, 1fr); }
+  .feature-segments { overflow-x: auto; overflow-y: hidden; }
+  .feature-segments button { flex: 0 0 44px; }
+  [dir="rtl"] .hero-art { left: 0; width: 71%; }
+  body.lang-menu-open .hero-content { padding-top: 310px; }
+}
+@media (max-width: 700px) {
+  #skills .skill-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  #skills .skill-card { max-width: none; width: 100%; }
+  #skills .skill-card:last-child:nth-child(odd) { grid-column: auto; }
+}
+@media (min-width: 701px) and (max-width: 800px) {
+  .head-actions .talk { display: none; }
+}
+@media (max-width: 700px) {
+  [dir="rtl"] .hero-art > img { object-fit: contain; }
+}
