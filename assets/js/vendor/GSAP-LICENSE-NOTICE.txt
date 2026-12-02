@@ -1,0 +1,1 @@
+GSAP 3.12.5 is distributed under the GreenSock Standard "no charge" license. See https://gsap.com/standard-license/ and https://gsap.com/licensing/ for the applicable terms. GSAP copyright GreenSock.

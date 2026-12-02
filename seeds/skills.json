@@ -1,0 +1,64 @@
+[
+  {
+    "title": {
+      "en": "Frontend",
+      "fa": "فرانت‌اند",
+      "ja": "フロントエンド"
+    },
+    "items": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "TypeScript"
+    ]
+  },
+  {
+    "title": {
+      "en": "Backend",
+      "fa": "بک‌اند",
+      "ja": "バックエンド"
+    },
+    "items": [
+      "PHP"
+    ]
+  },
+  {
+    "title": {
+      "en": "Game development",
+      "fa": "توسعه بازی",
+      "ja": "ゲーム開発"
+    },
+    "items": [
+      "Java",
+      "Spigot API",
+      "Minecraft",
+      "Roblox",
+      "Lua"
+    ]
+  },
+  {
+    "title": {
+      "en": "Creative",
+      "fa": "خلاقیت",
+      "ja": "クリエイティブ"
+    },
+    "items": [
+      "Blender",
+      "3D Modeling",
+      "UI / UX"
+    ]
+  },
+  {
+    "id": "server-admin",
+    "title": {
+      "en": "Server administration",
+      "fa": "مدیریت سرور",
+      "ja": "サーバー管理"
+    },
+    "items": [
+      "Minecraft",
+      "MTA",
+      "Game servers"
+    ]
+  }
+]

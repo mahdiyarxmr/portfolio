@@ -1,0 +1,18 @@
+{
+  "site_name": "Mahdiyar Tavakoli",
+  "display_name": "Mahdiyar Tavakoli",
+  "username": "mahdiyarxmr",
+  "email": "mahdiyar.tavakoli8@gmail.com",
+  "phone": "",
+  "seo_title": "Mahdiyar Tavakoli — Creative Developer",
+  "seo_description": "Creative developer from Mashhad building websites, games and 3D worlds.",
+  "default_language": "en",
+  "analytics_retention_days": 90,
+  "bot_filter": true,
+  "social": {
+    "GitHub": "https://github.com/mahdiyarxmr",
+    "Instagram": "https://instagram.com/mahdiyarxmr",
+    "Telegram": "https://t.me/mahdiyarxmr",
+    "YouTube": "https://youtube.com/@mahdiyarxmr"
+  }
+}

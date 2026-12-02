@@ -1,0 +1,38 @@
+[
+  {
+    "title": {
+      "en": "Web experiences",
+      "fa": "تجربه‌های وب",
+      "ja": "ウェブ体験"
+    },
+    "description": {
+      "en": "Personal, community and business websites designed around a clear purpose.",
+      "fa": "وب‌سایت‌های شخصی، جامعه‌محور و کسب‌وکار با هدفی روشن.",
+      "ja": "明確な目的に合わせた個人・コミュニティ・企業サイト。"
+    }
+  },
+  {
+    "title": {
+      "en": "Game systems",
+      "fa": "سیستم‌های بازی",
+      "ja": "ゲームシステム"
+    },
+    "description": {
+      "en": "Minecraft plugin and game server development, shaped around the player experience.",
+      "fa": "توسعه پلاگین و سرور ماینکرفت با توجه به تجربه بازیکن.",
+      "ja": "プレイヤー体験を大切にした Minecraft プラグインとサーバー開発。"
+    }
+  },
+  {
+    "title": {
+      "en": "3D & digital art",
+      "fa": "هنر سه‌بعدی و دیجیتال",
+      "ja": "3D・デジタルアート"
+    },
+    "description": {
+      "en": "Exploring scenes, characters and visual worlds with Blender.",
+      "fa": "کاوش در صحنه‌ها، شخصیت‌ها و جهان‌های بصری با Blender.",
+      "ja": "Blender でシーン、キャラクター、視覚世界を探求します。"
+    }
+  }
+]

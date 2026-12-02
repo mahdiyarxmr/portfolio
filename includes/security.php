@@ -1,0 +1,15 @@
+<?php
+declare(strict_types=1);
+function h(mixed $s):string { return htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8'); }
+function csrf():string { return $_SESSION['csrf'] ??= bin2hex(random_bytes(32)); }
+function csrf_field():string { return '<input type="hidden" name="csrf" value="'.h(csrf()).'">'; }
+function check_csrf():void { if (!isset($_POST['csrf']) || !is_string($_POST['csrf']) || !hash_equals(csrf(),$_POST['csrf'])) {http_response_code(403);exit('Invalid CSRF token');} }
+function ip_in_cidr(string $ip,string $cidr):bool {[$network,$bits]=explode('/',$cidr,2);$a=@inet_pton($ip);$b=@inet_pton($network);$n=(int)$bits;if($a===false||$b===false||strlen($a)!==strlen($b)||$n<0||$n>strlen($a)*8)return false;$bytes=intdiv($n,8);$rem=$n%8;if(substr($a,0,$bytes)!==substr($b,0,$bytes))return false;return !$rem||((ord($a[$bytes]) & (0xff << (8-$rem))) === (ord($b[$bytes]) & (0xff << (8-$rem))));}
+function cloudflare_trusted():bool { $settings=read_data('settings');if(empty($settings['trust_cloudflare']))return false;$ip=(string)($_SERVER['REMOTE_ADDR']??'');if(!filter_var($ip,FILTER_VALIDATE_IP))return false;$ranges=['173.245.48.0/20','103.21.244.0/22','103.22.200.0/22','103.31.4.0/22','141.101.64.0/18','108.162.192.0/18','190.93.240.0/20','188.114.96.0/20','197.234.240.0/22','198.41.128.0/17','162.158.0.0/15','104.16.0.0/13','104.24.0.0/14','172.64.0.0/13','131.0.72.0/22','2400:cb00::/32','2606:4700::/32','2803:f800::/32','2405:b500::/32','2405:8100::/32','2a06:98c0::/29','2c0f:f248::/32'];foreach($ranges as $range)if(ip_in_cidr($ip,$range))return true;return false;}
+function client_ip():string { $ip=(string)($_SERVER['REMOTE_ADDR']??'');if(cloudflare_trusted()){ $cf=(string)($_SERVER['HTTP_CF_CONNECTING_IP']??'');if(filter_var($cf,FILTER_VALIDATE_IP))return $cf; }return filter_var($ip,FILTER_VALIDATE_IP) ? $ip : 'unknown'; }
+function rate_check(string $key,int $max,int $seconds):bool { $allowed=false; $now=time(); update_data('limits',function($limits)use($key,$max,$seconds,$now,&$allowed){$limits=array_filter($limits,fn($v)=>is_array($v)&&($v['until']??0)>$now); $v=$limits[$key]??['count'=>0,'until'=>$now+$seconds]; $allowed=$v['count']<$max; $v['count']++; $limits[$key]=$v; return $limits;}); return $allowed; }
+function require_admin():void { if (empty($_SESSION['admin'])) { header('Location: index.php'); exit; } $admin=read_data('admin'); if (($admin['must_change']??false) && basename($_SERVER['SCRIPT_NAME'])!=='password.php') { header('Location: password.php'); exit; } }
+function text_input(string $key,int $max=200):string { $v=$_POST[$key]??''; return is_string($v)?mb_substr(trim($v),0,$max):''; }
+function valid_url(string $v):bool { return (bool)filter_var($v,FILTER_VALIDATE_URL) && in_array(strtolower((string)parse_url($v,PHP_URL_SCHEME)),['http','https'],true); }
+
+function valid_base_url(string $url):bool {if(!valid_url($url))return false;$parts=parse_url($url);return is_array($parts)&&empty($parts['user'])&&empty($parts['pass'])&&!isset($parts['query'])&&!isset($parts['fragment']);}

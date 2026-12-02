@@ -1,0 +1,8 @@
+<?php
+declare(strict_types=1); require __DIR__.'/includes/bootstrap.php';
+if ($_SERVER['REQUEST_METHOD']!=='POST') {header('Location: index.php#contact');exit;}check_csrf();
+if (!rate_check('contact:'.hash('sha256',client_ip()),5,3600)) {header('Location: index.php?notice=rate#contact');exit;}
+if (!empty($_POST['website'])) {header('Location: index.php?notice=success#contact');exit;}
+$name=text_input('name',120);$email=text_input('email',254);$phone='';$subject=text_input('subject',180);$message=text_input('message',6000);$type=text_input('project_type',100);$budget=text_input('budget',100);$additional=text_input('additional',2000);
+if ($name==='' || !filter_var($email,FILTER_VALIDATE_EMAIL) || $subject==='' || mb_strlen($message)<5) {$_SESSION['form_old']=['name'=>$name,'email'=>$email,'phone'=>$phone,'subject'=>$subject,'message'=>$message,'project_type'=>$type,'budget'=>$budget,'additional'=>$additional];header('Location: index.php?notice=error#contact');exit;}
+unset($_SESSION['form_old']);try {update_data('contacts',function($data)use($name,$email,$phone,$subject,$message,$type,$budget,$additional){$data[]=['id'=>bin2hex(random_bytes(12)),'name'=>$name,'email'=>$email,'phone'=>$phone,'subject'=>$subject,'message'=>$message,'project_type'=>$type,'budget'=>$budget,'additional'=>$additional,'time'=>gmdate('c'),'read'=>false,'replied'=>false,'notes'=>'','draft'=>''];return $data;});header('Location: index.php?notice=success#contact');}catch(Throwable $e){$_SESSION['form_old']=['name'=>$name,'email'=>$email,'phone'=>$phone,'subject'=>$subject,'message'=>$message,'project_type'=>$type,'budget'=>$budget,'additional'=>$additional];error_log($e->getMessage());header('Location: index.php?notice=error#contact');}

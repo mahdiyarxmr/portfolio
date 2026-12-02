@@ -1,0 +1,499 @@
+[
+  {
+    "id": "mxhome",
+    "title": "MXHome",
+    "group": "game",
+    "category": {
+      "en": "Minecraft plugin · Team MCEXE",
+      "fa": "پلاگین ماینکرفت · تیم MCEXE",
+      "ja": "Minecraft プラグイン · Team MCEXE"
+    },
+    "description": {
+      "en": "A Minecraft home-management plugin with home sets, a graphical menu and teleportation. Published by Team MCEXE on SpigotMC.",
+      "fa": "پلاگین مدیریت خانه برای سرور ماینکرفت، با مجموعه خانه‌ها، منوی گرافیکی و قابلیت تله‌پورت؛ منتشرشده توسط تیم MCEXE در SpigotMC.",
+      "ja": "ホームセット、GUI、テレポートを備えた Minecraft のホーム管理プラグイン。Team MCEXE が SpigotMC で公開。"
+    },
+    "status": {
+      "en": "Published on SpigotMC. Feature descriptions are based on the public listing.",
+      "fa": "منتشرشده در SpigotMC؛ توضیح قابلیت‌ها بر اساس صفحه عمومی پروژه است.",
+      "ja": "SpigotMC で公開。機能の説明は公開ページに基づきます。"
+    },
+    "tags": [
+      "Minecraft",
+      "Java",
+      "Spigot",
+      "Paper"
+    ],
+    "url": "https://www.spigotmc.org/resources/mxhome.141110/",
+    "visual": "blocks",
+    "images": [],
+    "published": true,
+    "featured": true,
+    "order": 1,
+    "extra_links": [],
+    "role": {
+      "en": "Creator: Mahdiyarxmr; crafted by Team MCEXE, according to the project listing.",
+      "fa": "سازنده: Mahdiyarxmr؛ ساخته‌شده توسط تیم MCEXE، طبق صفحه پروژه.",
+      "ja": "公開ページによると、制作は Team MCEXE、作成者は Mahdiyarxmr です。"
+    },
+    "goal": {
+      "en": "Make home management and teleportation easier on Minecraft servers.",
+      "fa": "ساده‌تر کردن مدیریت خانه و تله‌پورت در سرورهای ماینکرفت.",
+      "ja": "Minecraft サーバーでのホーム管理とテレポートを簡単に。"
+    }
+  },
+  {
+    "id": "xmbedwars",
+    "title": "XMBedwars",
+    "group": "game",
+    "category": {
+      "en": "Minecraft · Plugin development",
+      "fa": "ماینکرفت · توسعه پلاگین",
+      "ja": "Minecraft · プラグイン開発"
+    },
+    "description": {
+      "en": "A BedWars plugin project exploring custom Minecraft gameplay and server-side systems.",
+      "fa": "پروژه پلاگین BedWars برای بررسی گیم‌پلی اختصاصی و سیستم‌های سمت سرور ماینکرفت.",
+      "ja": "Minecraft の独自ゲームプレイとサーバー側システムを探る BedWars プラグインプロジェクト。"
+    },
+    "status": {
+      "en": "Implementation and completed features have not been verified.",
+      "fa": "جزئیات پیاده‌سازی و قابلیت‌های تکمیل‌شده تأیید نشده است.",
+      "ja": "実装と完成した機能は未確認です。"
+    },
+    "tags": [
+      "Minecraft",
+      "Java",
+      "Game systems"
+    ],
+    "url": "",
+    "visual": "bed",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 2,
+    "role": {
+      "en": "Project contribution details are awaiting confirmation.",
+      "fa": "جزئیات نقش در پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトでの役割は確認待ちです。"
+    },
+    "goal": {
+      "en": "Project goals and scope are awaiting confirmation.",
+      "fa": "هدف و محدوده پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトの目標と範囲は確認待ちです。"
+    }
+  },
+  {
+    "id": "marketing",
+    "title": "3D Marketing Portfolio",
+    "group": "creative",
+    "category": {
+      "en": "3D web · Digital marketing",
+      "fa": "وب سه‌بعدی · بازاریابی دیجیتال",
+      "ja": "3D ウェブ · マーケティング"
+    },
+    "description": {
+      "en": "A creative portfolio project connecting digital marketing, dimensional visuals and storytelling.",
+      "fa": "پروژه پورتفولیوی خلاقانه در پیوند بازاریابی دیجیتال، جلوه‌های سه‌بعدی و روایت بصری.",
+      "ja": "デジタルマーケティング、立体的なビジュアル、物語をつなぐクリエイティブな作品。"
+    },
+    "status": {
+      "en": "Details and implementation status are awaiting confirmation.",
+      "fa": "جزئیات و وضعیت پیاده‌سازی نیازمند تأیید است.",
+      "ja": "詳細と実装状況は確認待ちです。"
+    },
+    "tags": [
+      "3D",
+      "Branding",
+      "Web"
+    ],
+    "url": "",
+    "visual": "rings",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 3,
+    "role": {
+      "en": "Project contribution details are awaiting confirmation.",
+      "fa": "جزئیات نقش در پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトでの役割は確認待ちです。"
+    },
+    "goal": {
+      "en": "Project goals and scope are awaiting confirmation.",
+      "fa": "هدف و محدوده پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトの目標と範囲は確認待ちです。"
+    }
+  },
+  {
+    "id": "chat",
+    "title": "Online Chat System",
+    "group": "web",
+    "category": {
+      "en": "Web development · Communication",
+      "fa": "توسعه وب · ارتباطات",
+      "ja": "ウェブ開発 · コミュニケーション"
+    },
+    "description": {
+      "en": "A customer communication project inspired by modern support and messaging experiences.",
+      "fa": "پروژه ارتباط با مشتری با الهام از تجربه‌های مدرن پشتیبانی و پیام‌رسانی.",
+      "ja": "現代的なサポートとメッセージ体験に着想を得た顧客コミュニケーションのプロジェクト。"
+    },
+    "status": {
+      "en": "Real-time messaging and dashboard functionality are concepts; implementation is unverified.",
+      "fa": "پیام‌رسانی بلادرنگ و داشبورد در حد ایده‌اند؛ پیاده‌سازی آن‌ها تأیید نشده است.",
+      "ja": "リアルタイム通信とダッシュボードは構想であり、実装は未確認です。"
+    },
+    "tags": [
+      "Web",
+      "Messaging",
+      "UI"
+    ],
+    "url": "",
+    "visual": "chat",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 4,
+    "role": {
+      "en": "Project contribution details are awaiting confirmation.",
+      "fa": "جزئیات نقش در پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトでの役割は確認待ちです。"
+    },
+    "goal": {
+      "en": "Project goals and scope are awaiting confirmation.",
+      "fa": "هدف و محدوده پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトの目標と範囲は確認待ちです。"
+    }
+  },
+  {
+    "id": "imensaz",
+    "title": "Imensaz Mashhad",
+    "group": "web",
+    "category": {
+      "en": "Business website · Web development",
+      "fa": "وب‌سایت کسب‌وکار · توسعه وب",
+      "ja": "企業サイト · ウェブ開発"
+    },
+    "description": {
+      "en": "A website Mahdiyar designed and built for his father’s fire safety business in Mashhad. The live site presents safety equipment, products and services.",
+      "fa": "وب‌سایتی که مهدیار برای کسب‌وکار ایمنی و آتش‌نشانی پدرش در مشهد طراحی و ساخته است. سایت محصولات و خدمات ایمنی را معرفی می‌کند.",
+      "ja": "マシュハドにある父親の消防安全事業のために制作したサイト。安全機器、製品、サービスを紹介しています。"
+    },
+    "status": {
+      "en": "Live website; ownership of individual features has not been independently verified.",
+      "fa": "سایت فعال است؛ مسئولیت تک‌تک قابلیت‌ها جداگانه تأیید نشده است.",
+      "ja": "サイトは公開中です。個別機能の担当範囲は未確認です。"
+    },
+    "tags": [
+      "Business",
+      "Web",
+      "Fire safety"
+    ],
+    "url": "https://imensaz-fire.ir/",
+    "visual": "fire",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 5,
+    "role": {
+      "en": "Website design and development, according to the existing portfolio.",
+      "fa": "طراحی و توسعه وب‌سایت طبق پورتفولیوی فعلی.",
+      "ja": "既存ポートフォリオによるとウェブサイトのデザインと開発を担当。"
+    },
+    "goal": {
+      "en": "Present fire safety equipment and services online.",
+      "fa": "معرفی تجهیزات و خدمات ایمنی و آتش‌نشانی در وب.",
+      "ja": "消防安全機器とサービスをオンラインで紹介する。"
+    }
+  },
+  {
+    "id": "lunaai",
+    "title": "LunaAI",
+    "group": "ai",
+    "category": {
+      "en": "Personal project · Artificial intelligence",
+      "fa": "پروژه شخصی · هوش مصنوعی",
+      "ja": "個人プロジェクト · AI"
+    },
+    "description": {
+      "en": "A personal AI companion project exploring a local-first desktop experience with personality, memory, tools, voice and a 3D avatar.",
+      "fa": "پروژه همراه هوشمند شخصی با رویکرد محلی که شخصیت، حافظه، ابزارها، صدا و آواتار سه‌بعدی را بررسی می‌کند.",
+      "ja": "個性、記憶、ツール、音声、3D アバターを備えたローカルファーストな体験を探る個人 AI プロジェクト。"
+    },
+    "status": {
+      "en": "Local AI, memory, planning, voice and avatar are concepts or roadmap items; implementation status has not been verified.",
+      "fa": "هوش مصنوعی محلی، حافظه، برنامه‌ریزی، صدا و آواتار ایده یا نقشه راه هستند؛ وضعیت پیاده‌سازی تأیید نشده است.",
+      "ja": "ローカル AI、記憶、計画、音声、アバターは構想・ロードマップです。実装状況は未確認です。"
+    },
+    "tags": [
+      "AI",
+      "Desktop",
+      "Local-first"
+    ],
+    "url": "",
+    "visual": "luna",
+    "images": [],
+    "published": false,
+    "featured": true,
+    "order": 6,
+    "role": {
+      "en": "Personal project by Mahdiyar.",
+      "fa": "پروژه شخصی مهدیار.",
+      "ja": "Mahdiyar による個人プロジェクト。"
+    },
+    "goal": {
+      "en": "Explore a more personal desktop AI companion.",
+      "fa": "کاوش در ساخت یک همراه هوشمند شخصی برای دسکتاپ.",
+      "ja": "より個人的なデスクトップ AI コンパニオンを探求する。"
+    }
+  },
+  {
+    "id": "3d",
+    "title": "3D Projects & Avatars",
+    "group": "creative",
+    "category": {
+      "en": "3D art · Digital characters",
+      "fa": "هنر سه‌بعدی · شخصیت دیجیتال",
+      "ja": "3D アート · デジタルキャラクター"
+    },
+    "description": {
+      "en": "An evolving collection of Blender experiments, character ideas and digital art. 3D_Ai is a related public repository.",
+      "fa": "مجموعه‌ای از تجربه‌های Blender، ایده‌های شخصیت و هنر دیجیتال. مخزن عمومی 3D_Ai مرتبط است.",
+      "ja": "Blender の実験、キャラクターのアイデア、デジタルアート。3D_Ai は関連する公開リポジトリです。"
+    },
+    "status": {
+      "en": "Individual works and implementation details await confirmation.",
+      "fa": "جزئیات هر اثر و وضعیت پیاده‌سازی در انتظار تأیید است.",
+      "ja": "個別作品と実装の詳細は確認待ちです。"
+    },
+    "tags": [
+      "Blender",
+      "3D",
+      "Characters"
+    ],
+    "url": "https://github.com/mahdiyarxmr/3D_Ai",
+    "visual": "avatar",
+    "images": [],
+    "published": false,
+    "featured": false,
+    "order": 7,
+    "role": {
+      "en": "Project contribution details are awaiting confirmation.",
+      "fa": "جزئیات نقش در پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトでの役割は確認待ちです。"
+    },
+    "goal": {
+      "en": "Project goals and scope are awaiting confirmation.",
+      "fa": "هدف و محدوده پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトの目標と範囲は確認待ちです。"
+    }
+  },
+  {
+    "id": "creative",
+    "title": "Creative Experiments",
+    "group": "creative",
+    "category": {
+      "en": "Digital design · Experiments",
+      "fa": "طراحی دیجیتال · تجربه‌ها",
+      "ja": "デジタルデザイン · 実験"
+    },
+    "description": {
+      "en": "A flexible collection for visual experiments, interface concepts and digital content.",
+      "fa": "مجموعه‌ای منعطف برای تجربه‌های بصری، ایده‌های رابط کاربری و محتوای دیجیتال.",
+      "ja": "ビジュアル実験、UI のアイデア、デジタルコンテンツのコレクション。"
+    },
+    "status": {
+      "en": "Individual projects and their status can be added later.",
+      "fa": "پروژه‌ها و وضعیت هرکدام بعداً اضافه می‌شوند.",
+      "ja": "個別の作品と状況は後から追加できます。"
+    },
+    "tags": [
+      "Design",
+      "Experiments",
+      "Content"
+    ],
+    "url": "",
+    "visual": "abstract",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 9,
+    "role": {
+      "en": "Project contribution details are awaiting confirmation.",
+      "fa": "جزئیات نقش در پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトでの役割は確認待ちです。"
+    },
+    "goal": {
+      "en": "Project goals and scope are awaiting confirmation.",
+      "fa": "هدف و محدوده پروژه در انتظار تأیید است.",
+      "ja": "プロジェクトの目標と範囲は確認待ちです。"
+    }
+  },
+  {
+    "id": "milan",
+    "title": "Milan",
+    "group": "game",
+    "category": {
+      "en": "Urban game · Team project",
+      "fa": "بازی شهری · پروژه تیمی",
+      "ja": "都市ゲーム · チーム制作"
+    },
+    "description": {
+      "en": "A mobile-first demo PWA exploring Mashhad’s historical buildings through an urban discovery game. The repository describes GPS discovery and camera AR.",
+      "fa": "دموی وب‌اپ موبایل‌محور بازی شهری برای کشف بناهای تاریخی مشهد. مخزن پروژه از کشف با GPS و واقعیت افزوده دوربینی می‌گوید.",
+      "ja": "マシュハドの歴史的建造物を探索するモバイル向け都市ゲームのデモ PWA。リポジトリには GPS 探索とカメラ AR が記載されています。"
+    },
+    "status": {
+      "en": "Demo PWA according to its repository; individual contributions are not specified.",
+      "fa": "بر اساس مخزن، نسخه دمو PWA است؛ سهم افراد مشخص نشده است.",
+      "ja": "リポジトリによるとデモ PWA。個別の貢献は明記されていません。"
+    },
+    "tags": [
+      "PWA",
+      "Urban game",
+      "Team"
+    ],
+    "url": "https://github.com/mahdiyarxmr/Milan",
+    "visual": "milan",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 10,
+    "role": {
+      "en": "Team project; individual roles are not specified in the public repository.",
+      "fa": "پروژه تیمی؛ نقش هر فرد در مخزن عمومی مشخص نشده است.",
+      "ja": "チーム制作。公開リポジトリに個別の役割は明記されていません。"
+    },
+    "goal": {
+      "en": "Explore the city and its historical buildings through a game.",
+      "fa": "کشف شهر و بناهای تاریخی از طریق بازی.",
+      "ja": "ゲームを通じて街と歴史的建造物を探索する。"
+    }
+  },
+  {
+    "id": "mint",
+    "title": "Mint",
+    "group": "web",
+    "category": {
+      "en": "AI design platform · Team project",
+      "fa": "پلتفرم طراحی هوشمند · پروژه تیمی",
+      "ja": "AI デザインプラットフォーム · チーム制作"
+    },
+    "description": {
+      "en": "A Persian-first team platform for designing device skins, cases and wallpapers with AI, as described by its public repository.",
+      "fa": "پلتفرمی فارسی‌محور و تیمی برای طراحی اسکین، قاب و پس‌زمینه دستگاه با هوش مصنوعی، مطابق مخزن عمومی آن.",
+      "ja": "公開リポジトリによると、AI で端末用スキンやケース、壁紙をデザインするペルシャ語優先のチーム制作。"
+    },
+    "status": {
+      "en": "The repository lists a team; individual contributions and deployment status are unverified.",
+      "fa": "مخزن پروژه یک تیم را معرفی می‌کند؛ سهم افراد و وضعیت انتشار تأیید نشده است.",
+      "ja": "チーム制作です。個別の貢献と公開状況は未確認です。"
+    },
+    "tags": [
+      "AI",
+      "Design",
+      "Team"
+    ],
+    "url": "https://github.com/mahdiyarxmr/Mint",
+    "visual": "mint",
+    "images": [],
+    "published": true,
+    "featured": false,
+    "order": 11,
+    "role": {
+      "en": "Team project; individual roles are not specified in the public repository.",
+      "fa": "پروژه تیمی؛ نقش هر فرد در مخزن عمومی مشخص نشده است.",
+      "ja": "チーム制作。公開リポジトリに個別の役割は明記されていません。"
+    },
+    "goal": {
+      "en": "Explore AI-assisted design for device skins, cases and wallpapers.",
+      "fa": "کاوش در طراحی اسکین، قاب و پس‌زمینه با کمک هوش مصنوعی.",
+      "ja": "AI を使った端末スキン、ケース、壁紙のデザインを探る。"
+    }
+  },
+  {
+    "id": "mcexe-team",
+    "title": "MCEXE",
+    "group": "game",
+    "category": {
+      "en": "Minecraft ecosystem · Team project",
+      "fa": "اکوسیستم ماینکرفت · پروژه تیمی",
+      "ja": "Minecraft エコシステム · チーム制作"
+    },
+    "description": {
+      "en": "A Minecraft community platform built with friends, exploring game servers and community-driven development.",
+      "fa": "پلتفرم جامعه ماینکرفت که با همکاری دوستان ساخته شده و به سرورها و توسعه جامعه‌محور می‌پردازد.",
+      "ja": "友人たちと制作した Minecraft コミュニティ。ゲームサーバーとコミュニティを中心とした開発。"
+    },
+    "status": {
+      "en": "The team website currently shows a return-soon message; detailed features are unverified. This is a team project.",
+      "fa": "سایت تیم فعلاً پیام بازگشت نمایش می‌دهد؛ جزئیات قابلیت‌ها تأیید نشده است. این یک پروژه تیمی است.",
+      "ja": "チームサイトは現在メンテナンス表示中です。機能の詳細は未確認です。チーム制作です。"
+    },
+    "tags": [
+      "Minecraft",
+      "Community",
+      "Team"
+    ],
+    "url": "https://mcexe.ir/",
+    "visual": "blocks",
+    "images": [],
+    "published": true,
+    "featured": true,
+    "order": 3,
+    "extra_links": [],
+    "role": {
+      "en": "Collaborator with Team MCEXE; individual contribution details are not fully specified.",
+      "fa": "همکار تیم MCEXE؛ جزئیات دقیق سهم فردی مشخص نشده است.",
+      "ja": "Team MCEXE の共同制作者。個人の担当範囲は明記されていません。"
+    },
+    "goal": {
+      "en": "Bring players and ideas together through a Minecraft community.",
+      "fa": "گرد هم آوردن بازیکنان و ایده‌ها در جامعه ماینکرفت.",
+      "ja": "Minecraft コミュニティでプレイヤーとアイデアをつなぐ。"
+    }
+  },
+  {
+    "id": "xmrtp",
+    "title": "XMRTP",
+    "group": "game",
+    "category": {
+      "en": "Minecraft plugin · Random teleport",
+      "fa": "پلاگین ماینکرفت · تله‌پورت تصادفی",
+      "ja": "Minecraft プラグイン · ランダムテレポート"
+    },
+    "description": {
+      "en": "A random teleport plugin for Spigot and Paper, with configurable distance, safe landing checks and cooldowns.",
+      "fa": "پلاگین تله‌پورت تصادفی برای Spigot و Paper، با تنظیم فاصله، بررسی فرود امن و زمان انتظار.",
+      "ja": "Spigot / Paper 向けのランダムテレポートプラグイン。距離設定、安全な着地点の確認、クールダウンに対応。"
+    },
+    "status": {
+      "en": "Published on SpigotMC; details are based on its public resource page.",
+      "fa": "منتشرشده در SpigotMC؛ جزئیات بر اساس صفحه عمومی پروژه است.",
+      "ja": "SpigotMC で公開。詳細は公開ページに基づきます。"
+    },
+    "tags": [
+      "Minecraft",
+      "Java",
+      "Spigot",
+      "Paper"
+    ],
+    "url": "https://www.spigotmc.org/resources/xmrtp.135613/",
+    "visual": "blocks",
+    "images": [],
+    "published": true,
+    "featured": true,
+    "order": 2,
+    "extra_links": [],
+    "role": {
+      "en": "Published under Mahdiyarxmr on SpigotMC.",
+      "fa": "منتشرشده با نام Mahdiyarxmr در SpigotMC.",
+      "ja": "SpigotMC で Mahdiyarxmr 名義で公開。"
+    },
+    "goal": {
+      "en": "Offer configurable random teleportation with safer landing checks.",
+      "fa": "ارائه تله‌پورت تصادفی قابل تنظیم با بررسی فرود امن‌تر.",
+      "ja": "安全な着地点の確認と設定可能なランダムテレポートを提供。"
+    }
+  }
+]

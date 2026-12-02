@@ -1,0 +1,51 @@
+{
+  "id": "mcexe",
+  "title": "XMHome / Team MCEXE",
+  "group": "game",
+  "category": {
+    "en": "Minecraft ecosystem · Team project",
+    "fa": "اکوسیستم ماینکرفت · پروژه تیمی",
+    "ja": "Minecraft エコシステム · チーム制作"
+  },
+  "description": {
+    "en": "A Minecraft community platform built with friends, exploring game servers and community-driven development.",
+    "fa": "پلتفرم جامعه ماینکرفت که با همکاری دوستان ساخته شده و به سرورها و توسعه جامعه‌محور می‌پردازد.",
+    "ja": "友人たちと制作した Minecraft コミュニティ。ゲームサーバーとコミュニティを中心とした開発。"
+  },
+  "status": {
+    "en": "The team website currently shows a return-soon message; detailed features are unverified. This is a team project.",
+    "fa": "سایت تیم فعلاً پیام بازگشت نمایش می‌دهد؛ جزئیات قابلیت‌ها تأیید نشده است. این یک پروژه تیمی است.",
+    "ja": "チームサイトは現在メンテナンス表示中です。機能の詳細は未確認です。チーム制作です。"
+  },
+  "tags": [
+    "Minecraft",
+    "Community",
+    "Team"
+  ],
+  "url": "https://mcexe.ir/",
+  "visual": "blocks",
+  "images": [],
+  "published": true,
+  "featured": true,
+  "order": 1,
+  "extra_links": [
+    {
+      "label": "MXHome · SpigotMC",
+      "url": "https://www.spigotmc.org/resources/mxhome.141110/"
+    },
+    {
+      "label": "XMRTP · SpigotMC",
+      "url": "https://www.spigotmc.org/resources/xmrtp.135613/"
+    }
+  ],
+  "role": {
+    "en": "Collaborator with Team MCEXE; individual contribution details are not fully specified.",
+    "fa": "همکار تیم MCEXE؛ جزئیات دقیق سهم فردی مشخص نشده است.",
+    "ja": "Team MCEXE の共同制作者。個人の担当範囲は明記されていません。"
+  },
+  "goal": {
+    "en": "Bring players and ideas together through a Minecraft community.",
+    "fa": "گرد هم آوردن بازیکنان و ایده‌ها در جامعه ماینکرفت.",
+    "ja": "Minecraft コミュニティでプレイヤーとアイデアをつなぐ。"
+  }
+}

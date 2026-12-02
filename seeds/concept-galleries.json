@@ -1,0 +1,203 @@
+{
+  "marketing": [
+    {
+      "file": "assets/images/marketing-01-v5.webp",
+      "title": {
+        "en": "3D Brand Campaign",
+        "fa": "کمپین برند سه‌بعدی",
+        "ja": "3D ブランドキャンペーン"
+      },
+      "description": {
+        "en": "Dimensional shapes and expressive type for a fictional brand.",
+        "fa": "فرم‌های سه‌بعدی و تایپوگرافی برای برندی خیالی.",
+        "ja": "架空ブランドの立体表現とタイポグラフィ。"
+      }
+    },
+    {
+      "file": "assets/images/marketing-02-v5.webp",
+      "title": {
+        "en": "Product Advertisement",
+        "fa": "تبلیغ محصول",
+        "ja": "プロダクト広告"
+      },
+      "description": {
+        "en": "A dramatic studio study for an imagined luxury product.",
+        "fa": "مطالعه‌ای استودیویی برای محصول لوکس خیالی.",
+        "ja": "架空の高級製品を題材にしたスタジオ表現。"
+      }
+    },
+    {
+      "file": "assets/images/marketing-03-v5.webp",
+      "title": {
+        "en": "Creative Social Campaign",
+        "fa": "کمپین خلاقانه",
+        "ja": "クリエイティブキャンペーン"
+      },
+      "description": {
+        "en": "A cohesive campaign explored across a family of visual placements.",
+        "fa": "یک کمپین یکپارچه در قالب‌های بصری مختلف.",
+        "ja": "複数のビジュアル展開による統一キャンペーン。"
+      }
+    },
+    {
+      "file": "assets/images/marketing-04-v5.webp",
+      "title": {
+        "en": "3D Brand Identity",
+        "fa": "هویت برند سه‌بعدی",
+        "ja": "3D ブランドアイデンティティ"
+      },
+      "description": {
+        "en": "Packaging and material explorations for a fictional identity.",
+        "fa": "کاوش در بسته‌بندی و متریال برای یک هویت خیالی.",
+        "ja": "架空のブランドの包装と素材の探求。"
+      }
+    },
+    {
+      "file": "assets/images/marketing-05-v5.webp",
+      "title": {
+        "en": "Digital Marketing Artwork",
+        "fa": "اثر دیجیتال مارکتینگ",
+        "ja": "デジタルマーケティングアート"
+      },
+      "description": {
+        "en": "An atmospheric study in light, form and digital storytelling.",
+        "fa": "تجربه‌ای با نور، فرم و روایت بصری دیجیتال.",
+        "ja": "光と形によるデジタル表現の探求。"
+      }
+    }
+  ],
+  "creative": [
+    {
+      "file": "assets/images/creative-01-v5.webp",
+      "title": {
+        "en": "Experimental Poster",
+        "fa": "پوستر تجربی",
+        "ja": "実験的ポスター"
+      },
+      "description": {
+        "en": "A graphic study of color, form and editorial composition.",
+        "fa": "تجربه‌ای گرافیکی در رنگ، فرم و ترکیب‌بندی.",
+        "ja": "色、形、エディトリアル構成の研究。"
+      }
+    },
+    {
+      "file": "assets/images/creative-02-v5.webp",
+      "title": {
+        "en": "UI Concept",
+        "fa": "ایده رابط کاربری",
+        "ja": "UI コンセプト"
+      },
+      "description": {
+        "en": "A speculative interface exploring panels, color and hierarchy.",
+        "fa": "رابطی مفهومی با تمرکز بر پنل‌ها، رنگ و سلسله‌مراتب.",
+        "ja": "パネル、色、情報の階層を探る架空の UI。"
+      }
+    },
+    {
+      "file": "assets/images/creative-03-v5.webp",
+      "title": {
+        "en": "3D Art",
+        "fa": "هنر سه‌بعدی",
+        "ja": "3D アート"
+      },
+      "description": {
+        "en": "A sculptural study in glass, light and form.",
+        "fa": "کاوش در شیشه، نور و فرم مجسمه‌وار.",
+        "ja": "ガラスと光、立体的な形の研究。"
+      }
+    },
+    {
+      "file": "assets/images/creative-04-v5.webp",
+      "title": {
+        "en": "Typography Experiment",
+        "fa": "تجربه تایپوگرافی",
+        "ja": "タイポグラフィ実験"
+      },
+      "description": {
+        "en": "An editorial exploration of expressive letterforms.",
+        "fa": "کاوشی در حروف و ترکیب‌بندی تحریریه‌ای.",
+        "ja": "表情豊かな文字と誌面構成の探求。"
+      }
+    },
+    {
+      "file": "assets/images/creative-05-v5.webp",
+      "title": {
+        "en": "App Concept",
+        "fa": "ایده اپلیکیشن",
+        "ja": "アプリのコンセプト"
+      },
+      "description": {
+        "en": "A fictional mobile interface presented as a design study.",
+        "fa": "رابط موبایل خیالی در قالب یک مطالعه طراحی.",
+        "ja": "架空のモバイル UI のデザイン研究。"
+      }
+    },
+    {
+      "file": "assets/images/creative-06-v5.webp",
+      "title": {
+        "en": "Digital Art & Motion",
+        "fa": "هنر دیجیتال و حرکت",
+        "ja": "デジタルアートと動き"
+      },
+      "description": {
+        "en": "A still image exploring movement, light and depth.",
+        "fa": "تصویری ثابت با ایده حرکت، نور و عمق.",
+        "ja": "動きと光、奥行きを探る静止画。"
+      }
+    }
+  ],
+  "mint": [
+    {
+      "file": "assets/images/mint-01-v5.webp",
+      "title": {
+        "en": "AI Design Studio",
+        "fa": "استودیو طراحی هوشمند",
+        "ja": "AI デザインスタジオ"
+      },
+      "description": {
+        "en": "A concept presentation with a real screenshot of the Persian-first AI studio.",
+        "fa": "ارائه‌ای مفهومی با تصویر واقعی استودیوی هوش مصنوعی فارسی.",
+        "ja": "ペルシャ語対応 AI スタジオの実際の画面を使ったコンセプト。"
+      }
+    },
+    {
+      "file": "assets/images/mint-02-v5.webp",
+      "title": {
+        "en": "Phone Case Design",
+        "fa": "طراحی قاب گوشی",
+        "ja": "スマートフォンケース"
+      },
+      "description": {
+        "en": "A conceptual presentation of device design in the editor.",
+        "fa": "نمایشی مفهومی از طراحی دستگاه در ویرایشگر.",
+        "ja": "エディターでのデバイスデザインのコンセプト。"
+      }
+    },
+    {
+      "file": "assets/images/mint-03-v5.webp",
+      "title": {
+        "en": "Wallpaper Design",
+        "fa": "طراحی پس‌زمینه",
+        "ja": "壁紙のデザイン"
+      },
+      "description": {
+        "en": "A conceptual visualization of the wallpaper design workflow.",
+        "fa": "تصویرسازی مفهومی از فرایند طراحی پس‌زمینه.",
+        "ja": "壁紙デザインのワークフローを表現したコンセプト。"
+      }
+    },
+    {
+      "file": "assets/images/mint-04-v5.webp",
+      "title": {
+        "en": "Device Skins",
+        "fa": "طرح دستگاه‌ها",
+        "ja": "デバイススキン"
+      },
+      "description": {
+        "en": "A conceptual study of designs for supported device surfaces.",
+        "fa": "مطالعه‌ای مفهومی برای طراحی سطوح دستگاه‌های پشتیبانی‌شده.",
+        "ja": "対応するデバイス面のデザインを探るコンセプト。"
+      }
+    }
+  ]
+}

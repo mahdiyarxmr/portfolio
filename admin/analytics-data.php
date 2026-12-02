@@ -1,0 +1,2 @@
+<?php
+declare(strict_types=1);require dirname(__DIR__).'/includes/bootstrap.php';if(empty($_SESSION['admin'])||!empty(read_data('admin')['must_change'])){http_response_code(403);exit;}require dirname(__DIR__).'/includes/analytics.php';header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');echo json_encode(analytics_summary(filter_events(read_data('visitors'),$_GET)),JSON_THROW_ON_ERROR);

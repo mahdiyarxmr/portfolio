@@ -1,0 +1,12 @@
+[
+  {"name":"C","percent":45},
+  {"name":"C#","percent":55},
+  {"name":"C++","percent":50},
+  {"name":"Java","percent":85},
+  {"name":"PHP","percent":65},
+  {"name":"HTML","percent":90},
+  {"name":"CSS","percent":85},
+  {"name":"JavaScript","percent":80},
+  {"name":"React (TSX)","percent":60},
+  {"name":"Lua","percent":75}
+]
