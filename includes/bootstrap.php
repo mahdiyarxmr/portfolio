@@ -11,27 +11,56 @@ header('Cache-Control: private, no-store, max-age=0'); header('Vary: Cookie');
 header('X-Content-Type-Options: nosniff'); header('X-Frame-Options: DENY'); header('Referrer-Policy: strict-origin-when-cross-origin'); header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
 if(str_contains((string)($_SERVER['SCRIPT_NAME']??''),'/admin/'))header('X-Robots-Tag: noindex, nofollow');
 if ($secure) header('Strict-Transport-Security: max-age=31536000');
-$docroot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: realpath(dirname(__DIR__));
-$private = dirname($docroot).'/.mahdiyar-private-'.substr(hash('sha256', realpath(dirname(__DIR__)) ?: dirname(__DIR__)),0,12);
-if (!is_dir($private) && !@mkdir($private,0700,true) && !is_dir($private)) { http_response_code(503); exit('Private storage is unavailable. Ask your host to allow PHP to create a directory above the document root.'); }
-$realPrivate = realpath($private); if (!$realPrivate || $realPrivate === $docroot || str_starts_with($realPrivate, $docroot.DIRECTORY_SEPARATOR)) { http_response_code(503); exit('Private storage must be outside the public document root.'); }
-define('PRIVATE_DIR', $realPrivate); define('ROOT_DIR', dirname(__DIR__));
-require_once __DIR__.'/storage.php'; require_once __DIR__.'/security.php';
-$initLock = fopen(PRIVATE_DIR.'/.init.lock','c'); if (!$initLock || !flock($initLock,LOCK_EX)) { http_response_code(503); exit('Storage initialization unavailable.'); }
-try {
- if (!file_exists(PRIVATE_DIR.'/admin.json')) {
-  $key=bin2hex(random_bytes(24));
-  if(file_put_contents(PRIVATE_DIR.'/setup-key.txt',$key,LOCK_EX)===false)throw new RuntimeException('Cannot write setup key'); @chmod(PRIVATE_DIR.'/setup-key.txt',0600);
-  save_data('admin',['username'=>'mahdiyarxmr','password_hash'=>'$2y$12$ukPlAHnuE3EeNgjZ0h20m.oowjptXAHfMuzOHZ3boxSq57fWXhyey','must_change'=>true,'setup_hash'=>password_hash($key,PASSWORD_DEFAULT)]);
+// A missing document root or missing installation must never silently create a new identity.
+$docroot=realpath((string)($_SERVER['DOCUMENT_ROOT']??''));
+$appRoot=realpath(dirname(__DIR__));
+if(!$docroot||!$appRoot||!is_dir($docroot)){http_response_code(503);exit('Cannot resolve document root. Contact the hosting administrator.');}
+$private=dirname($docroot).'/.mahdiyar-private-'.substr(hash('sha256',$appRoot),0,12);
+$fresh=false;$claim=null;
+if(is_link($private)){http_response_code(503);exit('Private storage cannot be a symbolic link. Contact the hosting administrator.');}
+if(!is_dir($private)){
+ // A deliberate, one-use, operator-created marker is required for a new installation.
+ $flag=$appRoot.'/.allow-new-install';$claim=$appRoot.'/.allow-new-install.claimed';
+ if(file_exists($private)||is_link($private)||!is_file($flag)||is_link($flag)||file_exists($claim)||is_link($claim)||trim((string)@file_get_contents($flag))!=='CONFIRM FRESH INSTALL'){
+  http_response_code(503);exit('Existing private storage not found. Stop and check the original document root and path. For a new installation follow the fresh-install instructions.');
  }
- foreach (['projects','settings','services','skills','techstack'] as $name) if (!file_exists(PRIVATE_DIR.'/'.$name.'.json')) save_data($name, json_decode((string)file_get_contents(ROOT_DIR.'/seeds/'.$name.'.json'),true,512,JSON_THROW_ON_ERROR));
- foreach (['contacts','visitors','replies','limits','mail','translations','geolocation_cache'] as $name) if (!file_exists(PRIVATE_DIR.'/'.$name.'.json')) save_data($name, []);
- // Existing project and skill records are never migrated or rewritten automatically.
- // Fresh installs already receive the current seeds; older installs retain their own data.
-
-} catch (Throwable $e) { error_log($e->getMessage()); http_response_code(503); exit('Storage initialization failed. Check private directory permissions.'); } finally { flock($initLock,LOCK_UN); fclose($initLock); }
-if (isset($_SESSION['admin_last']) && time()-(int)$_SESSION['admin_last']>1800) { unset($_SESSION['admin'],$_SESSION['admin_last']); session_regenerate_id(true); }
-if (!empty($_SESSION['admin'])) $_SESSION['admin_last']=time();
+ if(!@rename($flag,$claim)){http_response_code(503);exit('Fresh install confirmation could not be claimed.');}
+ if(!@mkdir($private,0700,false)){http_response_code(503);exit('Private storage creation failed. Do not retry setup without checking the location.');}
+ $fresh=true;
+}
+$realPrivate=realpath($private);
+if(!$realPrivate||$realPrivate===$docroot||str_starts_with($realPrivate,$docroot.DIRECTORY_SEPARATOR)){http_response_code(503);exit('Private storage must be outside the public document root.');}
+define('PRIVATE_DIR',$realPrivate);define('ROOT_DIR',$appRoot);
+require_once __DIR__.'/storage.php';require_once __DIR__.'/security.php';
+$initLock=@fopen(PRIVATE_DIR.'/.init.lock','c');
+if(!$initLock||!flock($initLock,LOCK_EX)){http_response_code(503);exit('Storage initialization unavailable.');}
+try {
+ $seedNames=['projects','settings','services','skills','techstack'];
+ $emptyNames=['contacts','visitors','replies','limits','mail','translations','geolocation_cache'];
+ if($fresh){
+  $key=bin2hex(random_bytes(24));$password=bin2hex(random_bytes(24));
+  foreach(['setup-key.txt'=>$key,'setup-password.txt'=>$password] as $file=>$secret){
+   $path=PRIVATE_DIR.'/'.$file;$written=@file_put_contents($path,$secret,LOCK_EX);
+   if($written!==strlen($secret)||!@chmod($path,0600))throw new RuntimeException('Cannot write private setup credentials');
+  }
+  initialize_data('admin',['username'=>'mahdiyarxmr','password_hash'=>password_hash($password,PASSWORD_DEFAULT),'must_change'=>true,'setup_hash'=>password_hash($key,PASSWORD_DEFAULT)]);
+  foreach($seedNames as $name)initialize_data($name,json_decode((string)file_get_contents(ROOT_DIR.'/seeds/'.$name.'.json'),true,512,JSON_THROW_ON_ERROR));
+  foreach($emptyNames as $name)initialize_data($name,[]);
+  if($claim!==null&&!@unlink($claim))error_log('Remove the used fresh-install marker manually.');
+ }else{
+  // Never seed or reset a pre-existing installation if any store is missing or unsafe.
+  foreach(array_merge(['admin'],$seedNames,$emptyNames) as $name){$path=PRIVATE_DIR.'/'.$name.'.json';if(is_link($path)||!is_file($path)||!is_readable($path))throw new RuntimeException('Private store missing, unsafe or unreadable: '.$name);}
+ }
+} catch (Throwable $e) {error_log($e->getMessage());http_response_code(503);exit('Private data is unavailable or incomplete. Stop and restore or check the original storage path; do not rerun setup.');}
+finally {flock($initLock,LOCK_UN);fclose($initLock);}
+// Bind all authenticated sessions to the current credential hash. Legacy sessions are reauthenticated.
+if(!empty($_SESSION['admin'])){
+ try{$account=read_data('admin');$currentVersion=hash('sha256',(string)($account['password_hash']??''));$savedVersion=$_SESSION['admin_auth_version']??null;
+  if(!is_string($savedVersion)||empty($account['password_hash'])||!hash_equals($currentVersion,$savedVersion)||!isset($_SESSION['admin_last'])||time()-(int)$_SESSION['admin_last']>1800){
+   unset($_SESSION['admin'],$_SESSION['admin_last'],$_SESSION['admin_auth_version']);session_regenerate_id(true);
+  }else $_SESSION['admin_last']=time();
+ }catch(Throwable $e){error_log($e->getMessage());http_response_code(503);exit('Authentication storage unavailable.');}
+}
 $settings = read_data('settings'); require_once __DIR__.'/geo.php';
 $explicit=$_GET['lang']??null; $saved=$_COOKIE['mt_lang']??null;
 if(is_string($explicit)&&in_array($explicit,['en','fa','ja'],true)) {

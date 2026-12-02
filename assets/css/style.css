@@ -1104,6 +1104,13 @@ img {
   right: auto;
   left: -3%;
 }
+/* Mirror the entire artwork, including the optional WebGL layer, for Persian. */
+html[lang="fa"] .hero-art {
+  transform: scaleX(-1);
+}
+html[lang="fa"] .hero {
+  background: radial-gradient(ellipse at 25% 45%, #29183e, #0a0910 70%);
+}
 [dir="rtl"] .hero-overlay {
   background:
     linear-gradient(270deg, #0a0910 9%, transparent 62%),
@@ -1131,6 +1138,10 @@ img {
   .hero-art {
     width: 75%;
     right: -15%;
+  }
+  [dir="rtl"] .hero-art {
+    left: -15%;
+    right: auto;
   }
   .skill-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -3164,5 +3175,17 @@ img {
 @media (max-width: 700px) {
   .feature-segments button {
     flex: 0 0 44px;
+  }
+}
+
+/* Persian hero copy can be taller than Latin text; reserve space above the bottom row. */
+@media (min-width: 701px) {
+  html[lang="fa"] .hero {
+    height: auto;
+    min-height: 790px;
+    min-height: max(790px, min(900px, 100vh));
+  }
+  html[lang="fa"] .hero-content {
+    padding-bottom: 110px;
   }
 }
